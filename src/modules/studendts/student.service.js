@@ -173,7 +173,7 @@ throw new createHttpError.NotFound("دانش آموز یافت نشد")
         
         const resualt=await this.#model.findAll({where:{user_id:user.id}})
           return {
-                    student:resualt
+                    students:resualt
                 }
     }
     const {full_name,active,status,from_grade,to_grade,deriver_id,school_id,page=1}=query
