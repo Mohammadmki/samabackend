@@ -49,11 +49,6 @@ async checkLastpeyment(student_id) {
                     if(!hasStudent){
                         throw new createHttpError.NotFound("دانش اموز یافت نشد")
                     }
-
-                    if(hasStudent.last_payment_status=="failed"||hasStudent.last_payment_status=="pending"){
-                     throw new createHttpError.BadRequest("دانش آموز هنوز فیش قبلی را پردات نکرده است!");
-                    }
-
                     
 
       const numericAmount = Number(amount)
