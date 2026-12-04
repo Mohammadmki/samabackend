@@ -101,12 +101,11 @@ if (!["failed", "pending"].includes(student.last_payment_status)) {
 
     }
 
-     async updatestudent(user,id,full_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone){
+     async updatestudent({user,id,full_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone}){
 
         const student= await this.#model.findByPk(id,{raw:true,attributes:['id','user_id']})
 
              const school=await this.#schoolmodel.findByPk(school_id,{raw:true,attributes:["id"]})
-
         const  hasStudent=await this.#model.findOne({where:{
             nationalcode:nationalcode,
         },attributes:['id']})

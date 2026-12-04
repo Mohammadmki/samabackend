@@ -94,10 +94,12 @@ console.log(resualt)
         }
     }
    async updatestudent(req,res,next){
-        const {first_name,last_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone}=req.body
+        const {full_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone}=req.body
+
+
         const user=req?.user
               const id = req?.params?.id
-           const resuat= await this.#srevice.updatestudent(user,id,first_name,last_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone)
+           const resuat= await this.#srevice.updatestudent({user,id,full_name,address,lat,lng,nationalcode,deriver_id,user_id,school_id,birthdate,father_phone,mother_phone})
 
         try {
             res.status(200).json({
